@@ -18,6 +18,21 @@ npm run build
 npm run lint
 ```
 
+## Publicar en GitHub Pages
+
+El workflow `.github/workflows/deploy-pages.yml` compila y publica el sitio al hacer push a `main`. Vite toma el nombre del repositorio desde `GITHUB_REPOSITORY` para generar las rutas de archivos adecuadas. La aplicación usa rutas con hash para que las páginas internas también funcionen al recargar en Pages.
+
+1. En GitHub, abre **Settings → Pages** y elige **GitHub Actions** como fuente de despliegue.
+2. Sube los cambios a la rama `main`:
+
+   ```sh
+   git add .
+   git commit -m "Prepare frontend for GitHub Pages"
+   git push origin main
+   ```
+
+3. Espera a que termine el workflow **Deploy to GitHub Pages** en la pestaña **Actions**. La URL del sitio aparecerá en el resultado del despliegue; para este repositorio será `https://renatohinojosa.github.io/Rifas-Frontend/`.
+
 ## Alcance actual
 
 - `/` muestra el inicio público y `/participar` contiene la consulta de disponibilidad, selección de hasta cinco números y formulario de contacto.
